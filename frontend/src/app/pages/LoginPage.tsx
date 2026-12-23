@@ -129,6 +129,29 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onVerify2FA }) =>
     }
   };
 
+  const handleDemoLogin = async () => {
+    setError('');
+    setEmail('demo@inventorypro.app');
+    setPassword('Demo@12345');
+    setSubmitting(true);
+    try {
+      const result = await onLogin('demo@inventorypro.app', 'Demo@12345');
+      if (result.requires2FA) {
+        setTwoFAEmail(result.email || 'demo@inventorypro.app');
+        setRequires2FA(true);
+        setTwoFACode('');
+        setTwoFAError('');
+        startTwoFACountdown(60);
+      } else if (!result.success) {
+        setError('Demo login failed. Please try again.');
+      }
+    } catch {
+      setError('Demo login failed. The server may still be waking up — please retry in a moment.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleVerify2FA = async (e: React.FormEvent) => {
     e.preventDefault();
     setTwoFAError('');
@@ -412,6 +435,44 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onVerify2FA }) =>
           >
             Forgot Password?
           </motion.button>
+        </motion.div>
+        )}
+
+        {!requires2FA && (
+        <motion.div className="mt-5 pt-5 border-t border-gray-200/80" variants={itemVariants}>
+          <div className="bg-blue-50/70 border border-blue-100 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-gray-800 uppercase tracking-wider">
+                Recruiter / Demo Access
+              </span>
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1E90FF]/10 text-[#0055CC]">
+                Admin
+              </span>
+            </div>
+            <div className="text-xs text-gray-600 font-mono bg-white/80 border border-blue-100/80 rounded-lg px-3 py-2 text-center select-all">
+              demo@inventorypro.app <span className="text-gray-400 mx-1">·</span> Demo@12345
+            </div>
+            <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }} transition={spring}>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={submitting}
+                onClick={handleDemoLogin}
+                className="w-full border-[#1E90FF]/40 text-[#0055CC] hover:bg-[#1E90FF] hover:text-white hover:border-[#1E90FF] transition-all duration-200 rounded-xl font-medium"
+              >
+                {submitting ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <Spinner /> Signing in…
+                  </span>
+                ) : (
+                  'Sign in as Demo Admin'
+                )}
+              </Button>
+            </motion.div>
+            <p className="text-[11px] text-gray-500 text-center leading-snug">
+              First login may take a few seconds while the server wakes up.
+            </p>
+          </div>
         </motion.div>
         )}
 
