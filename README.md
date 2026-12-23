@@ -9,7 +9,8 @@ A full-stack inventory management system built with **React + TypeScript** (fron
 | | URL |
 |---|---|
 | **Frontend** | https://inventory-management-frontend-ten-ebon.vercel.app |
-| **Backend API** | https://inventory-backend-production-9602.up.railway.app/api |
+| **Backend API** | https://inventory-backend-production-f8956b48.up.railway.app/api |
+| **Demo Access** | `demo@inventorypro.app` / `Demo@12345` *(Admin — one-click login available on the login page)* |
 
 ---
 
